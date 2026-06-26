@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>西安 2 天 1 夜旅行攻略</title>
+  <style>
+    :root {
+      --red: #C0392B;
+      --gold: #D4A843;
+      --dark: #1a1a2e;
+      --card: #16213e;
+      --bg: #0f0f23;
+      --text: #e0e0e0;
+      --muted: #888;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 60px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+    .hero .subtitle { color: var(--gold); font-size: 1rem; margin-bottom: 16px; }
+    .hero .tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .tag {
+      background: rgba(192,57,43,0.2);
+      border: 1px solid var(--red);
+      color: #ff8a80;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+    .hotel-banner {
+      background: linear-gradient(90deg, var(--red), #8B0000);
+      color: #fff;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 0.95rem;
+    }
+    .hotel-banner strong { color: #FFD700; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin: 32px 0 16px;
+      padding-left: 14px;
+      border-left: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .emoji { font-size: 1.2rem; }
+
+    .day-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .day-header {
+      background: linear-gradient(135deg, var(--red), #8B0000);
+      padding: 14px 20px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .day-header .date { font-weight: 400; opacity: 0.85; font-size: 0.85rem; }
+
+    .timeline { padding: 0; }
+    .timeline-item {
+      display: flex;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      gap: 14px;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-item.rest { background: rgba(255,255,255,0.02); }
+
+    .time-col {
+      min-width: 52px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+      padding-top: 2px;
+      line-height: 1.4;
+    }
+    .content-col { flex: 1; }
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .item-title .icon { font-size: 0.9rem; }
+    .item-title .badge {
+      background: rgba(212,168,67,0.2);
+      color: var(--gold);
+      font-size: 0.68rem;
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-weight: 400;
+    }
+    .item-title .badge.blue {
+      background: rgba(100,149,237,0.2);
+      color: #6495ED;
+    }
+    .item-title .badge.green {
+      background: rgba(60,179,113,0.2);
+      color: #3CB371;
+    }
+    .item-title .badge.red {
+      background: rgba(220,20,60,0.2);
+      color: #FF6B6B;
+    }
+    .item-note { font-size: 0.82rem; color: var(--muted); }
+    .item-note strong { color: var(--gold); }
+
+    .info-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .info-card h3 {
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .restaurant-list { list-style: none; }
+    .restaurant-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .restaurant-list li:last-child { border-bottom: none; }
+    .r-name { font-weight: 600; color: #fff; }
+    .r-desc { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+    .r-price { color: var(--gold); font-size: 0.85rem; white-space: nowrap; }
+    .r-tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 8px; }
+    .r-tag.breakfast { background: rgba(255,193,7,0.15); color: #FFD700; }
+    .r-tag.dinner { background: rgba(220,20,60,0.15); color: #FF6B6B; }
+
+    .wei-universe {
+      background: linear-gradient(135deg, #1a0a2e, #16213e);
+      border: 1px solid rgba(192,57,43,0.4);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .wei-header {
+      background: linear-gradient(90deg, rgba(192,57,43,0.3), rgba(139,0,0,0.3));
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(192,57,43,0.3);
+    }
+    .wei-header h2 { color: #fff; font-size: 1.05rem; }
+    .wei-header p { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+    .wei-body { padding: 16px 20px; }
+    .wei-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .wei-brand:last-child { border-bottom: none; }
+    .wei-icon { font-size: 1.4rem; }
+    .wei-name { font-weight: 600; color: #fff; font-size: 0.95rem; }
+    .wei-desc { color: var(--muted); font-size: 0.8rem; }
+    .wei-suggestion {
+      background: rgba(212,168,67,0.1);
+      border: 1px solid rgba(212,168,67,0.25);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    .nearby-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .nearby-item {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+    .nearby-item .n-name { font-weight: 600; color: #fff; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+    .nearby-item .n-dist { color: var(--muted); font-size: 0.78rem; }
+    .nearby-item .n-note { color: var(--gold); font-size: 0.78rem; margin-top: 3px; }
+
+    .tips-section {
+      background: rgba(46,204,113,0.08);
+      border: 1px solid rgba(46,204,113,0.2);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .tips-section h3 { color: #3CB371; font-size: 0.95rem; margin-bottom: 10px; }
+    .tips-section ul { list-style: none; padding: 0; }
+    .tips-section li { font-size: 0.85rem; color: var(--text); padding: 5px 0; display: flex; gap: 8px; }
+    .tips-section li::before { content: '✅'; font-size: 0.8rem; flex-shrink: 0; }
+
+    .footer-tip {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .footer-tip a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.7rem; }
+      .nearby-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>🏯 西安 2 天 1 夜</h1>
+    <div class="subtitle">福州出发 · 钟楼美居酒店 · 经典打卡</div>
+    <div class="tags">
+      <span class="tag">6月27日</span>
+      <span class="tag">6月28日</span>
+      <span class="tag">兵马俑</span>
+      <span class="tag">大唐不夜城</span>
+      <span class="tag">魏家宇宙</span>
+    </div>
+  </div>
+</div>
+
+<div class="hotel-banner">
+  🏨 住宿：<strong>西安钟楼美居酒店</strong>（钟楼正北角，步行2分钟即达钟楼）
+</div>
+
+<div class="container">
+
+  <!-- Day 1 -->
+  <div class="section-title">
+    <span class="emoji">📅</span> 第一天 · 6月27日（周五）
+  </div>
+  <div class="day-card">
+    <div class="day-header">
+      <span>🌆 抵达 + 夜游大唐</span>
+      <span class="date">6/27 周五</span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time-col">07:35<br>↓<br>10:15</div>
+        <div class="content-col">
+          <div class="item-title">✈️ <strong>福州</strong> → <strong>西安 T3</strong></div>
+          <div class="item-note">航班号请以实际为准，飞行约2.5小时</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">11:00</div>
+        <div class="content-col">
+          <div class="item-title">🏨 <strong>抵达酒店</strong> 放行李休息</div>
+          <div class="item-note">西安钟楼美居酒店 · 钟楼正北角</div>
+        </div>
+      </div>
+      <div class="timeline-item rest">
+        <div class="time-col">11:30<br>↓<br>14:30</div>
+        <div class="content-col">
+          <div class="item-title">💤 <strong>酒店午休 3 小时</strong></div>
+          <div class="item-note">中午热，休息好下午才有力气玩</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">15:00<br>↓<br>17:00</div>
+        <div class="content-col">
+          <div class="item-title">🏛 <strong>西安博物院 / 小雁塔</strong> <span class="badge">已预约</span></div>
+          <div class="item-note">📍 打车从酒店出发约起步价<br>免费景点，了解西安千年历史，园林环境清幽</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">17:15<br>↓<br>17:30</div>
+        <div class="content-col">
+          <div class="item-title">🚖 <strong>打车去大雁塔区域</strong></div>
+          <div class="item-note">约15分钟，20元左右</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">17:30<br>↓<br>18:00</div>
+        <div class="content-col">
+          <div class="item-title">📍 <strong>大雁塔北广场</strong> <span class="badge blue">拍照</span></div>
+          <div class="item-note">傍晚人少好拍照，看喷泉（夏季19:00有灯光版）</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">18:00<br>↓<br>18:30</div>
+        <div class="content-col">
+          <div class="item-title">☁️ <strong>大悦城 4楼观景台</strong> <span class="badge blue">网红机位</span></div>
+          <div class="item-note">拍大雁塔全景绝佳角度，室内凉快</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">18:30<br>↓<br>19:30</div>
+        <div class="content-col">
+          <div class="item-title">🍜 <strong>大悦城吃晚饭</strong></div>
+          <div class="item-note">室内凉快，选择多，随便选一家喜欢的</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">19:30<br>↓<br>21:30</div>
+        <div class="content-col">
+          <div class="item-title">🌃 <strong>大唐不夜城</strong> <span class="badge green">必去</span></div>
+          <div class="item-note">盛唐文化步行街 · 免费 · 灯光秀+行为艺术表演<br>不倒翁小姐姐等节目（节目时间不固定）</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">21:30</div>
+        <div class="content-col">
+          <div class="item-title">🚖 <strong>打车回酒店</strong></div>
+          <div class="item-note">钟楼美居，约20分钟</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="section-title">
+    <span class="emoji">📅</span> 第二天 · 6月28日（周六）
+  </div>
+  <div class="day-card">
+    <div class="day-header">
+      <span>🏺 兵马俑 + 魏家宇宙 + 收尾</span>
+      <span class="date">6/28 周六</span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item rest">
+        <div class="time-col">09:30</div>
+        <div class="content-col">
+          <div class="item-title">☀️ <strong>自然醒</strong></div>
+          <div class="item-note">钟楼美居酒店 · 睡到饱</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">09:30<br>↓<br>10:00</div>
+        <div class="content-col">
+          <div class="item-title">🍜 <strong>洒金桥早餐</strong> <span class="badge">步行可达</span></div>
+          <div class="item-note">钟楼西边步行8-10分钟，本地人吃早餐的地方</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">10:00<br>↓<br>11:30</div>
+        <div class="content-col">
+          <div class="item-title">🚖 <strong>出发去兵马俑</strong></div>
+          <div class="item-note">打车约1.5小时，建议提前约好回程车</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">11:30<br>↓<br>15:00</div>
+        <div class="content-col">
+          <div class="item-title">🏺 <strong>秦始皇兵马俑</strong> <span class="badge red">世界第八大奇迹</span></div>
+          <div class="item-note">📍 导航"秦始皇帝陵博物院"<br>🎫 门票120元 · 一号坑→二号坑→三号坑→铜车马展厅<br>全程约3小时，建议请导游或租讲解器</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">15:00</div>
+        <div class="content-col">
+          <div class="item-title">🚖 <strong>返回市区</strong></div>
+          <div class="item-note">兵马俑→钟楼美居，约1.5小时</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">16:30<br>↓<br>17:30</div>
+        <div class="content-col">
+          <div class="item-title">🧖 <strong>魏家宇宙 · 魏家足道</strong> <span class="badge blue">放松</span></div>
+          <div class="item-note">📍 钟楼/骡马市附近有门店（搜"魏家足道"）<br>玩了一天兵马俑，腿累了，正好足疗放松！<br>普通套餐60-100元/位，约1小时</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">17:30<br>↓<br>18:30</div>
+        <div class="content-col">
+          <div class="item-title">🍜 <strong>魏家凉皮吃晚饭</strong></div>
+          <div class="item-note">西安本土传奇品牌！凉皮+肉夹馍+粥，人均20-30元<br>或在洒金桥/回民街选一家泡馍老店收尾</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">18:30</div>
+        <div class="content-col">
+          <div class="item-title">📸 <strong>钟楼夜景</strong> <span class="badge">酒店优势</span></div>
+          <div class="item-note">钟楼亮灯了，就在酒店旁边，出门2分钟拍个照打卡</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">19:00<br>↓<br>19:30</div>
+        <div class="content-col">
+          <div class="item-title">🚖 <strong>永兴坊</strong> <span class="badge">选去</span></div>
+          <div class="item-note">摔碗酒发源地，小吃集中地，离钟楼不远</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">20:30</div>
+        <div class="content-col">
+          <div class="item-title">✈️ <strong>出发去机场</strong></div>
+          <div class="item-note">预留充足时间，到机场约30-40分钟</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">22:00</div>
+        <div class="content-col">
+          <div class="item-title">🛫 <strong>到达西安咸阳机场 T3</strong></div>
+          <div class="item-note">提前约2小时，办理值机 + 过安检</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-col">22:20</div>
+        <div class="content-col">
+          <div class="item-title">🛬 <strong>西安 T3 起飞 → 返回福州</strong></div>
+          <div class="item-note">完美收官！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 魏家宇宙 -->
+  <div class="section-title">
+    <span class="emoji">🪐</span> 魏家宇宙 · 是什么？
+  </div>
+  <div class="wei-universe">
+    <div class="wei-header">
+      <h2>🪐 "魏家宇宙"是什么</h2>
+      <p>西安本土传奇商业帝国 · 从凉皮摊到400+门店 · 餐饮+娱乐+生活服务全覆盖</p>
+    </div>
+    <div class="wei-body">
+      <div class="wei-brand">
+        <span class="wei-icon">🍜</span>
+        <div>
+          <div class="wei-name">魏家凉皮</div>
+          <div class="wei-desc">招牌品牌，西安最知名的凉皮连锁，本地人常吃</div>
+        </div>
+      </div>
+      <div class="wei-brand">
+        <span class="wei-icon">🍔</span>
+        <div>
+          <div class="wei-name">魏家汉堡</div>
+          <div class="wei-desc">中式汉堡，价格实惠，出品稳定</div>
+        </div>
+      </div>
+      <div class="wei-brand">
+        <span class="wei-icon">🍲</span>
+        <div>
+          <div class="wei-name">魏家粥 / 魏家米线</div>
+          <div class="wei-desc">快餐品类，早中晚皆可</div>
+        </div>
+      </div>
+      <div class="wei-brand">
+        <span class="wei-icon">🧖</span>
+        <div>
+          <div class="wei-name">魏家足道</div>
+          <div class="wei-desc">洗脚按摩，玩了一天兵马俑正好放松！</div>
+        </div>
+      </div>
+      <div class="wei-suggestion">
+        💡 行程建议：第二天16:30回到酒店后 → 先去魏家足道按个脚 → 再去魏家凉皮吃晚饭 → 出门拍钟楼夜景，一气呵成！
+      </div>
+    </div>
+  </div>
+
+  <!-- 美食推荐 -->
+  <div class="section-title">
+    <span class="emoji">🍜</span> 美食推荐
+  </div>
+  <div class="info-card">
+    <h3>☀️ 早餐 · 洒金桥（步行可达）</h3>
+    <ul class="restaurant-list">
+      <li>
+        <div>
+          <div class="r-name">秦豫肉夹馍</div>
+          <div class="r-desc">腊汁肉夹馍 · 排队王 · 馍酥肉烂</div>
+        </div>
+        <div><span class="r-price">10-15元</span></div>
+      </li>
+      <li>
+        <div>
+          <div class="r-name">马二酸汤水饺</div>
+          <div class="r-desc">酸汤开胃 · 配油泼辣子绝了</div>
+        </div>
+        <div><span class="r-price">20-30元</span></div>
+      </li>
+      <li>
+        <div>
+          <div class="r-name">刘信牛羊肉泡馍</div>
+          <div class="r-desc">小碗泡馍+粉丝汤 · 地道老味道</div>
+        </div>
+        <div><span class="r-price">20-30元</span></div>
+      </li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h3>🌙 晚餐 · 回民街 / 洒金桥 / 魏家</h3>
+    <ul class="restaurant-list">
+      <li>
+        <div>
+          <div class="r-name">魏家凉皮</div>
+          <div class="r-desc">西安本土传奇 · 凉皮+肉夹馍+粥</div>
+        </div>
+        <div><span class="r-price">20-30元</span></div>
+      </li>
+      <li>
+        <div>
+          <div class="r-name">老孙家泡馍</div>
+          <div class="r-desc">百年老字号 · 肉烂汤浓</div>
+        </div>
+        <div><span class="r-price">50-70元</span></div>
+      </li>
+      <li>
+        <div>
+          <div class="r-name">同盛祥</div>
+          <div class="r-desc">和老孙家齐名的泡馍老字号</div>
+        </div>
+        <div><span class="r-price">50-70元</span></div>
+      </li>
+      <li>
+        <div>
+          <div class="r-name">长安大牌档</div>
+          <div class="r-desc">陕菜合集（葫芦鸡、凉皮、biangbiang面）· 环境好出片</div>
+        </div>
+        <div><span class="r-price">60-90元</span></div>
+      </li>
+      <li>
+        <div>
+          <div class="r-name">醉长安</div>
+          <div class="r-desc">创意陕菜 · 装修有氛围 · 年轻人友好</div>
+        </div>
+        <div><span class="r-price">80-120元</span></div>
+      </li>
+      <li>
+        <div>
+          <div class="r-name">一真楼</div>
+          <div class="r-desc">回民街里的泡馍老店 · 环境不错</div>
+        </div>
+        <div><span class="r-price">50-70元</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 钟楼周边 -->
+  <div class="section-title">
+    <span class="emoji">🏯</span> 钟楼周边步行可达
+  </div>
+  <div class="nearby-grid">
+    <div class="nearby-item">
+      <div class="n-name">�钟楼</div>
+      <div class="n-dist">步行 2 分钟</div>
+      <div class="n-note">外面拍照打卡，夜景好看</div>
+    </div>
+    <div class="nearby-item">
+      <div class="n-name">🚶洒金桥</div>
+      <div class="n-dist">步行 8-10 分钟</div>
+      <div class="n-note">本地人早餐+夜宵首选</div>
+    </div>
+    <div class="nearby-item">
+      <div class="n-name">🏪回民街</div>
+      <div class="n-dist">步行 10 分钟</div>
+      <div class="n-note">游客街，小吃多，腊牛羊肉必买</div>
+    </div>
+    <div class="nearby-item">
+      <div class="n-name">🏰城墙（南门）</div>
+      <div class="n-dist">步行 10-15 分钟</div>
+      <div class="n-note">城墙脚下，晚上夜景美</div>
+    </div>
+    <div class="nearby-item">
+      <div class="n-name">📖书院门</div>
+      <div class="n-dist">步行 10 分钟</div>
+      <div class="n-note">古玩字画一条街，文青必去</div>
+    </div>
+    <div class="nearby-item">
+      <div class="n-name">🍶永兴坊</div>
+      <div class="n-dist">打车 10 分钟</div>
+      <div class="n-note">摔碗酒发源地，小吃集中</div>
+    </div>
+  </div>
+
+  <!-- 实用Tips -->
+  <div class="section-title">
+    <span class="emoji">💡</span> 实用 Tips
+  </div>
+  <div class="tips-section">
+    <h3>✅ 出发前必做</h3>
+    <ul>
+      <li>兵马俑门票提前在官方公众号预约（旺季提前3-7天）</li>
+      <li>西安博物院已预约，保存好预约码</li>
+      <li>兵马俑建议提前约好回程车，或留好司机电话</li>
+      <li>魏家足道可电话提前预约，搜"魏家足道+钟楼"找最近门店</li>
+      <li>微信/支付宝西安通行无阻，不需要现金</li>
+    </ul>
+  </div>
+  <div class="tips-section">
+    <h3>⚠️ 防坑提醒</h3>
+    <ul>
+      <li>去兵马俑认准游5路/官方大巴，别坐黑车</li>
+      <li>回民街买东西记得问价格</li>
+      <li>大唐不夜城人超多，保管好手机</li>
+      <li>第二天22:20航班，20:30出发去机场比较稳妥</li>
+    </ul>
+  </div>
+
+  <div class="footer-tip">
+    🤖 由 <strong>元宝Bot</strong> 生成 · 祝旅途愉快！
+  </div>
+
+</div>
+</body>
+</html>
